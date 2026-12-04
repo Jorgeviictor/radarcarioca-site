@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar Carioca</title>
+<title>Radar Carioca: aviso de área de risco e lucro real da corrida</title>
 <meta name="description" content="Radar Carioca: app para motoristas de aplicativo no Rio de Janeiro verem o lucro real da corrida e o risco do destino antes de aceitar, com a soma dos ganhos do dia feita sozinha. 7 dias grátis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060D1F'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23C9A84C' stroke-width='1.4' opacity='0.5'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23C9A84C' stroke-width='1.4' opacity='0.7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23C9A84C'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");</script>
@@ -1143,20 +1143,21 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">Para motoristas de app no Rio</span>
-      <h1><span class="hl-safe">Lucro real.</span> <span class="hl-risk">Risco na tela.</span> Decisão na hora.</h1>
-      <p class="hero-sub">O Radar Carioca lê a oferta de corrida assim que ela aparece no seu app de corrida, calcula quanto sobra de verdade depois do custo — e avisa se o destino cai numa área de risco monitorada. Você decide em segundos, sem tirar o olho da estrada.</p>
+      <h1><span class="hl-risk">Área de risco?</span> Saiba antes de aceitar.</h1>
+      <p class="hero-sub">Quando a oferta aparece, o Radar Carioca avisa na hora se o destino fica numa área de risco do mapa — e mostra o lucro real, quanto sobra depois do combustível. Você decide em segundos, com informação — não no chute. O aviso ajuda a decidir; a decisão é sempre sua.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-play" href="https://play.google.com/store/apps/details?id=com.radarcarioca" target="_blank" rel="noopener"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg> Baixar na Google Play</a>
         <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
       </div>
             <ul class="hero-chips" aria-label="Destaques">
+        <li>Aviso de área de risco</li>
         <li>7 dias grátis</li>
         <li>Veredito em segundos</li>
         <li>Android</li>
       </ul>
     </div>
 
-    <div class="hud" data-state="caution">
+    <div class="hud" data-state="danger">
       <div class="hud-top">
         <span>Oferta capturada</span>
         <span class="live">ao vivo</span>
@@ -1175,7 +1176,7 @@
       </div>
       <div class="hud-badge">
         <span class="dot"></span>
-        <span>Destino em zona de atenção — reforce o cuidado</span>
+        <span>Destino em área de risco — avalie antes de aceitar</span>
       </div>
       <p class="hud-caption">Exemplo ilustrativo de leitura de oferta</p>
       <span class="hud-timer" aria-hidden="true"></span>
@@ -1623,9 +1624,9 @@
   /* ---------- HUD: counts up, then cycles through example offers ---------- */
   var OFFERS = [
         // bruto, combustível (km ÷ 17 km/L × R$ 6,33/L), lucro
-    { state: "caution", vals: [24.50, 2.72, 21.78], badge: "Destino em zona de atenção — reforce o cuidado" },
+    { state: "danger", vals: [24.50, 2.72, 21.78], badge: "Destino em área de risco — avalie antes de aceitar" },
     { state: "safe", vals: [31.40, 4.47, 26.93], badge: "Destino sem alerta — boa corrida" },
-    { state: "danger", vals: [9.80, 2.61, 7.19], badge: "Abaixo da sua meta de R$/km — melhor recusar" }
+    { state: "caution", vals: [9.80, 2.61, 7.19], badge: "Abaixo da sua meta de R$/km — pense bem" }
   ];
   var hudState = OFFERS[0].state; // the radar below lights a blip to match
   var onHudState = null;
