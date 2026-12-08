@@ -168,7 +168,6 @@
     flex: none;
   }
 
-  /* ---------- topbar ---------- */
   .topbar {
     position: sticky;
     top: 0;
@@ -253,15 +252,13 @@
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
   .btn-sm { padding: 0.55rem 1rem; font-size: 0.82rem; }
 
-  /* ---------- hero ---------- */
   .hero {
     position: relative;
     overflow: hidden;
     padding-block: clamp(3rem, 7vw, 5rem) clamp(3.5rem, 8vw, 6rem);
     border-bottom: 1px solid var(--border);
   }
-    /* the radar is the page's backdrop: fixed, so it keeps sweeping behind
-     every section; JS dims it once the hero scrolls away */
+
   #radar-canvas {
     position: fixed;
     inset: 0;
@@ -285,7 +282,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    /* soft edge only — the radar continues below the hero, so no hard fade to --bg */
+
     background: radial-gradient(ellipse 70% 60% at 50% 30%, transparent 0%, color-mix(in srgb, var(--bg) 55%, transparent) 100%);
     pointer-events: none;
   }
@@ -346,7 +343,6 @@
     min-height: 1.1em;
   }
 
-  /* ---------- HUD card ---------- */
   .hud {
     background: var(--surface);
     border: 1px solid var(--border-strong);
@@ -424,7 +420,7 @@
   .hud-badge.swap > span:last-child { opacity: 0; transform: translateY(4px); }
   .hud[data-state="safe"] .hud-badge .dot { background: var(--safe); box-shadow: 0 0 0.5em var(--safe); }
   .hud[data-state="danger"] .hud-badge .dot { background: var(--danger); box-shadow: 0 0 0.5em var(--danger); }
-  /* time to the next example offer — constant motion, so linear */
+
   .hud-timer {
     position: absolute;
     left: 1.5rem;
@@ -449,7 +445,6 @@
     letter-spacing: 0.03em;
   }
 
-  /* ---------- sections ---------- */
   section { padding-block: var(--section-pad); }
 
   .section-head {
@@ -464,29 +459,26 @@
     max-width: 52ch;
   }
 
-  /* hidden only under html.js (set inline in <head>): without JS the page just shows */
   .reveal,
   .reveal-stagger > * {
     transition: opacity 0.5s var(--ease-out) var(--stagger, 0ms), transform 0.5s var(--ease-out) var(--stagger, 0ms);
   }
   .js .reveal,
   .js .reveal-stagger > * { opacity: 0; transform: translateY(12px); }
-  /* a group stays put; its children enter one after another */
+
   .js .reveal.reveal-stagger { opacity: 1; transform: none; }
   .js .reveal.in,
   .js .reveal-stagger.in > * { opacity: 1; transform: none; }
   .reveal-stagger > :nth-child(2) { --stagger: 60ms; }
   .reveal-stagger > :nth-child(3) { --stagger: 120ms; }
-  /* verdict cards arrive like the app's notifications: from above, in turn */
+
   .js .card-demo-grid.reveal-stagger > * { transform: translateY(-14px); }
   .card-demo-grid.reveal-stagger > :nth-child(2) { --stagger: 120ms; }
   .card-demo-grid.reveal-stagger > :nth-child(3) { --stagger: 240ms; }
 
-  /* hero HUD: the offer "arrives" on load, from CSS alone */
   @keyframes hud-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
   .hud { animation: hud-in 0.5s var(--ease-out) 0.15s both; }
 
-  /* problem */
     .problem { background: color-mix(in srgb, var(--surface) 72%, transparent); border-bottom: 1px solid var(--border); }
   .problem-grid {
     display: grid;
@@ -518,7 +510,6 @@
   }
   .problem-card .detail { color: var(--ink-muted); font-size: 0.95rem; }
 
-  /* how it works */
   .how-list {
     display: flex;
     flex-direction: column;
@@ -533,7 +524,7 @@
     align-items: start;
   }
   .how-item:last-child { border-bottom: 1px solid var(--border); }
-  /* a line runs 01 → 02 → 03 and fills as the page scrolls (JS sets the scale) */
+
   .how-list { position: relative; }
   .how-track {
     position: absolute;
@@ -563,7 +554,6 @@
   .how-item h3 { text-transform: none; font-size: var(--fs-h3); margin-bottom: 0.5rem; }
   .how-item p { color: var(--ink-muted); max-width: 58ch; }
 
-  /* ---------- app screens ---------- */
   .screens { border-bottom: 1px solid var(--border); }
   .screens-carousel { position: relative; }
   .screens-grid {
@@ -679,7 +669,6 @@
     text-wrap: balance;
   }
 
-  /* offer card explainer */
   .offer-card-demo {
     margin: 0 0 clamp(2.6rem, 5vw, 3.75rem);
     display: grid;
@@ -789,7 +778,6 @@
     outline: none;
   }
 
-  /* card demo */
     .card-demo { background: color-mix(in srgb, var(--surface) 72%, transparent); border-bottom: 1px solid var(--border); }
   .card-demo-grid {
     display: grid;
@@ -841,7 +829,6 @@
     max-width: 60ch;
   }
 
-  /* faq */
   .faq-list { display: flex; flex-direction: column; }
   .faq-item {
     border-top: 1px solid var(--border);
@@ -888,7 +875,6 @@
     line-height: 1.65;
   }
 
-  /* privacy */
     .privacy {
     background: color-mix(in srgb, var(--surface) 72%, transparent);
     border-top: 1px solid var(--border);
@@ -925,7 +911,6 @@
   }
   .shield svg { width: 100%; height: 100%; display: block; }
 
-  /* cta */
   .cta { text-align: left; }
   .cta-box {
     background: var(--surface);
@@ -972,8 +957,6 @@
   footer a { text-decoration: underline; text-underline-offset: 3px; }
   footer a:hover { color: var(--accent); }
 
-  
-  /* ---------- modern pass: section nav, hero chips, cost breakdown, simulator ---------- */
   .topnav { display: none; gap: 1.6rem; font-size: 0.9rem; color: var(--ink-muted); }
   @media (min-width: 980px) { .topnav { display: flex; } }
   .topnav a { position: relative; padding-block: 0.3rem; text-decoration: none; transition: color 0.2s ease; }
@@ -1043,7 +1026,7 @@
   .seg-fuel, .key-fuel { --k: var(--danger); }
   .seg-fee, .key-fee { --k: color-mix(in srgb, var(--danger) 55%, var(--caution)); }
   .seg-pickup, .key-pickup { --k: var(--caution); }
-  /* the bar fills segment by segment when the panel scrolls in */
+
   .js .breakdown .bd-bar span { transform: scaleX(0); transition: transform 0.6s var(--ease-out) calc(0.2s + var(--d, 0ms)); }
   .js .breakdown.in .bd-bar span { transform: none; }
     .bd-trip { display: flex; gap: 1.2rem; font-size: 0.78rem; color: var(--ink-faint); margin-top: -0.1rem; }
@@ -1096,7 +1079,6 @@
   .sim-card.swap .mini-verdict { opacity: 0; }
   .sim-hint { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); }
 
-  /* reduced motion: keep fades and color changes, drop every movement */
   @media (prefers-reduced-motion: reduce) {
     .reveal,
     .reveal-stagger > * { transition: opacity 0.2s ease; }
@@ -1560,14 +1542,12 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- contact email, assembled at runtime ---------- */
   var u = "jvictor.engcivil+radarcarioca", d = "gmail.com";
   var email = u + "@" + d;
   document.querySelectorAll("[data-email-link]").forEach(function (el) {
     el.href = "mailto:" + email + "?subject=" + encodeURIComponent("Radar Carioca");
   });
 
-  /* ---------- waitlist forms -> Formspree ---------- */
   document.querySelectorAll("[data-waitlist-form]").forEach(function (form) {
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -1605,7 +1585,6 @@
     });
   });
 
-  /* ---------- reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("in"); });
@@ -1621,14 +1600,12 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- HUD: counts up, then cycles through example offers ---------- */
   var OFFERS = [
-        // bruto, combustível (km ÷ 17 km/L × R$ 6,33/L), lucro
     { state: "danger", vals: [24.50, 2.72, 21.78], badge: "Destino em área de risco — avalie antes de aceitar" },
     { state: "safe", vals: [31.40, 4.47, 26.93], badge: "Destino sem alerta — boa corrida" },
     { state: "caution", vals: [9.80, 2.61, 7.19], badge: "Abaixo da sua meta de R$/km — pense bem" }
   ];
-  var hudState = OFFERS[0].state; // the radar below lights a blip to match
+  var hudState = OFFERS[0].state;
   var onHudState = null;
 
   var hud = document.querySelector(".hud");
@@ -1663,7 +1640,7 @@
 
     var restartTimer = function () {
       timer.classList.remove("run");
-      void timer.offsetWidth; // restart the CSS animation
+      void timer.offsetWidth;
       timer.classList.add("run");
     };
     var showOffer = function (i) {
@@ -1684,9 +1661,8 @@
       if (started) return;
       started = true;
       countTo(OFFERS[0].vals, 900);
-      if (reduceMotion) return; // stays on the first offer
+      if (reduceMotion) return;
       restartTimer();
-      // the timer bar drives the cycle, so hover/focus/off-screen pausing it pauses everything
       timer.addEventListener("animationend", function () {
         offerIdx = (offerIdx + 1) % OFFERS.length;
         showOffer(offerIdx);
@@ -1706,7 +1682,6 @@
     }
   }
 
-  /* ---------- how it works: line fills 01 → 02 → 03 with scroll ---------- */
   var howList = document.querySelector(".how-list");
   var howFill = document.querySelector(".how-fill");
   if (howList && howFill) {
@@ -1715,7 +1690,7 @@
     var updateHow = function () {
       howQueued = false;
       var r = howList.getBoundingClientRect();
-      var line = window.innerHeight * 0.6; // the "reading line" across the screen
+      var line = window.innerHeight * 0.6;
       var p = Math.max(0, Math.min(1, (line - r.top) / r.height));
       howFill.style.transform = "scaleY(" + p + ")";
       howItems.forEach(function (item) {
@@ -1732,8 +1707,6 @@
     updateHow();
   }
 
-  
-  /* ---------- top nav: marks the section on screen ---------- */
   var navLinks = document.querySelectorAll(".topnav a");
   if (navLinks.length && "IntersectionObserver" in window) {
     var navById = {};
@@ -1749,18 +1722,17 @@
           a.removeAttribute("aria-current");
         }
       });
-    }, { rootMargin: "-45% 0px -50% 0px" }); // a thin band across mid-screen
+    }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(navById).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) navIo.observe(el);
     });
   }
 
-  /* ---------- card simulator: your R$/km goal vs the offer ---------- */
   var sim = document.querySelector("[data-sim]");
   if (sim) {
     var staticVerdicts = document.querySelector("[data-static-verdicts]");
-    sim.hidden = false;                      // without JS the three static cards stay
+    sim.hidden = false;
     if (staticVerdicts) staticVerdicts.hidden = true;
     var simMeta = sim.querySelector("[data-sim-meta]");
     var simMetaOut = sim.querySelector("[data-sim-meta-out]");
@@ -1801,7 +1773,6 @@
     updateSim();
   }
 
-  /* ---------- app screens carousel ---------- */
   var screensTrack = document.querySelector("[data-screens-track]");
   var screensPrev = document.querySelector("[data-screens-prev]");
   var screensNext = document.querySelector("[data-screens-next]");
@@ -1836,7 +1807,6 @@
     updateScreensNav();
   }
 
-  /* ---------- app screens lightbox ---------- */
   var screenBtns = document.querySelectorAll("[data-screen]");
   if (screenBtns.length) {
     var lb = document.createElement("div");
@@ -1871,7 +1841,6 @@
       if (!lb.classList.contains("open")) return;
       lb.classList.remove("open");
       document.body.style.overflow = "";
-      // keep the image through the 220ms exit, then drop it
       setTimeout(function () {
         if (!lb.classList.contains("open")) lbImg.removeAttribute("src");
       }, 220);
@@ -1892,11 +1861,10 @@
     });
   }
 
-  /* ---------- radar sweep + TEVOX circuit texture ---------- */
   var canvas = document.getElementById("radar-canvas");
   if (canvas) {
     var ctx = canvas.getContext("2d");
-        var dpr = Math.min(window.devicePixelRatio || 1, 1.5); // full-viewport now: cap the fill cost
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var traces = [];
     var radar = { cx: 0, cy: 0, maxR: 0, angle: 0, blips: [], mouseX: -9999, mouseY: -9999, pings: [] };
     var W = 0, H = 0;
@@ -1926,8 +1894,6 @@
       return "rgba(" + c.r + "," + c.g + "," + c.b + "," + a + ")";
     }
 
-    /* Build one orthogonal PCB-style trace: alternating 45deg exit then
-       horizontal/vertical runs, matching the TEVOX mark's circuit lines. */
     function buildTrace(x0, y0, dirX, segments, reach) {
       var pts = [[x0, y0]];
       var x = x0, y = y0;
@@ -1993,7 +1959,6 @@
     function seed(w, h) {
       traces = [];
 
-      /* faint TEVOX circuit texture, scattered low in the background */
       var field = Math.max(5, Math.round((w * h) / 150000));
       for (var f = 0; f < field; f++) {
         var fx = Math.random() * w, fy = Math.random() * h;
@@ -2002,7 +1967,6 @@
         traces.push(t);
       }
 
-      /* radar sweep — the product's namesake, front and center */
             radar.cx = radar.homeX = w * 0.68;
       radar.cy = radar.homeY = h * 0.42;
       radar.maxR = Math.min(w, h) * 0.78;
@@ -2072,8 +2036,6 @@
       ctx.lineTo(Math.cos(radar.angle) * maxR, Math.sin(radar.angle) * maxR);
       ctx.stroke();
 
-      // blip 0 is "the destination" of the offer in the hero HUD: it takes the
-      // offer's colour (caution / danger) and stays lit while that offer shows
       var alertCol = hudState === "danger" ? cssColor("--danger", "#EF4444")
         : hudState === "caution" ? cssColor("--caution", "#EAB308") : null;
       for (var b = 0; b < radar.blips.length; b++) {
@@ -2152,7 +2114,6 @@
         ctx.lineJoin = "round";
         ctx.stroke();
 
-        /* branch stubs + via dots */
         for (var b = 0; b < tr.branches.length; b++) {
           var br = tr.branches[b];
           ctx.beginPath();
@@ -2172,7 +2133,6 @@
         ctx.lineWidth = 1 * dpr;
         ctx.stroke();
 
-        /* traveling signal pulse */
         var pos = pointAtT(tr, tr.pulseT);
         var glowAlpha = 0.15 + 0.65 * Math.sin(tr.pulseT * Math.PI);
         ctx.beginPath();
@@ -2188,8 +2148,6 @@
       drawPings(gold, goldBright);
     }
 
-        // past the hero the radar slides toward the right edge (out from behind
-    // the text column) and dims, so it stays a backdrop while you read
     var heroEl = document.querySelector(".hero");
     function placeRadar() {
       var k = heroEl ? Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight || 1))) : 0;
@@ -2199,7 +2157,6 @@
       canvas.style.opacity = String(0.92 - 0.4 * e);
     }
 
-    // time-based, so a 120Hz screen doesn't spin the sweep twice as fast
     var running = false, lastTs = 0;
     function step(ts) {
       var dt = lastTs ? Math.min(50, ts - lastTs) : 16;
@@ -2221,7 +2178,6 @@
     }
 
     resize();
-    // phones fire resize whenever the URL bar slides; only reseed on real changes
     var lastW = window.innerWidth, lastH = window.innerHeight;
     window.addEventListener("resize", function () {
       var w = window.innerWidth, h = window.innerHeight;
@@ -2240,7 +2196,6 @@
       radar.angle = Math.PI / 4;
       placeRadar();
       draw();
-      // still: just re-place and redraw as the page scrolls
       var queued = false;
       window.addEventListener("scroll", function () {
         if (queued) return;
