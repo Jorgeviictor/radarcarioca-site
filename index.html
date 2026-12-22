@@ -830,6 +830,18 @@
   }
 
   .faq-list { display: flex; flex-direction: column; }
+  .plans { padding: var(--section-pad) 0; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+  .plan { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .plan-featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 18px 50px -20px rgba(201,168,76,0.45); }
+  .plan-tag { position: absolute; top: -0.8rem; left: 1.75rem; background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; font-weight: 700; }
+  .plan-name { font-family: var(--font-display); font-size: var(--fs-h3); text-transform: uppercase; letter-spacing: 0.02em; }
+  .plan-price { font-family: var(--font-display); font-size: clamp(2.4rem, 2rem + 1.6vw, 3.2rem); color: var(--accent-light); line-height: 1; margin-top: 0.4rem; }
+  .plan-price small { font-family: var(--font-body); font-size: 1rem; color: var(--ink-muted); }
+  .plan-detail { color: var(--ink-muted); font-size: 0.98rem; }
+  .plan-save { color: var(--safe); font-weight: 700; font-size: 0.95rem; }
+  .plans-note { margin-top: 1.75rem; color: var(--ink-faint); font-size: 0.92rem; max-width: 62ch; }
+  @media (max-width: 860px) { .plans-grid { grid-template-columns: 1fr; } }
   .faq-item {
     border-top: 1px solid var(--border);
     padding-block: 1.15rem;
@@ -1111,6 +1123,7 @@
       <a href="#o-card">O card</a>
       <a href="#telas">O app</a>
       <a href="#ganhos">Ganhos</a>
+      <a href="#planos">Planos</a>
       <a href="#privacidade">Privacidade</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
@@ -1466,6 +1479,37 @@
   </div>
 </section>
 
+<section class="plans" id="planos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Planos</span>
+      <h2>Teste 7 dias grátis. Depois, escolha o seu plano.</h2>
+      <p class="lede">A assinatura é feita pela Google Play. Você só paga se continuar depois do teste.</p>
+    </div>
+    <div class="plans-grid reveal">
+      <div class="plan plan-featured">
+        <span class="plan-tag">Oferta do 1º mês</span>
+        <span class="plan-name">Mensal</span>
+        <span class="plan-price">R$ 9,90</span>
+        <span class="plan-detail">No primeiro mês. Depois, R$ 14,99 por mês.</span>
+      </div>
+      <div class="plan">
+        <span class="plan-name">Trimestral</span>
+        <span class="plan-price">R$ 11,99 <small>/mês</small></span>
+        <span class="plan-detail">R$ 35,97 a cada 3 meses.</span>
+        <span class="plan-save">Economize R$ 9,00</span>
+      </div>
+      <div class="plan">
+        <span class="plan-name">Semestral</span>
+        <span class="plan-price">R$ 9,99 <small>/mês</small></span>
+        <span class="plan-detail">R$ 59,94 a cada 6 meses.</span>
+        <span class="plan-save">Economize R$ 30,00</span>
+      </div>
+    </div>
+    <p class="plans-note reveal">O teste de 7 dias grátis e a assinatura são feitos pela Google Play. A assinatura renova automaticamente até você cancelar, o que pode ser feito a qualquer momento na Google Play. Cancelando durante o teste, nada é cobrado.</p>
+  </div>
+</section>
+
 <section class="faq" id="duvidas">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1495,7 +1539,7 @@
       </details>
       <details class="faq-item">
         <summary>Quanto custa?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>Você testa <strong>7 dias grátis</strong>. Depois, o primeiro mês sai por <strong>R$ 9,90</strong> e a assinatura mensal renova automaticamente — dá pra cancelar quando quiser pela <a href="https://play.google.com/store/apps/details?id=com.radarcarioca" target="_blank" rel="noopener">Google Play</a>.</p>
+        <p>Você testa <strong>7 dias grátis</strong>. Depois, o plano mensal sai por <strong>R$ 9,90 no primeiro mês</strong> e <strong>R$ 14,99 por mês</strong> a partir do segundo. Também tem o trimestral (R$ 11,99/mês) e o semestral (R$ 9,99/mês); veja os <a href="#planos">planos</a>. A assinatura renova automaticamente e dá pra cancelar quando quiser pela <a href="https://play.google.com/store/apps/details?id=com.radarcarioca" target="_blank" rel="noopener">Google Play</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Como o Radar soma os meus ganhos?<span class="faq-icon" aria-hidden="true"></span></summary>
