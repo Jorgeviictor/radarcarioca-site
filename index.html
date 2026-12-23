@@ -52,7 +52,7 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  img { max-width: 100%; display: block; }
+  img { max-width: 100%; height: auto; display: block; }
   a { color: inherit; }
   p { margin: 0; }
   h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-wrap: balance; }
@@ -156,6 +156,20 @@
   .float-tag small { color: var(--dim); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
   .float-tag strong { font: 800 1.7rem/1 var(--f-display); color: var(--safe); }
   @keyframes flutuar { 50% { transform: translateY(-10px); } }
+  .oferta { background: #0A1A10; border: 2px solid #4ADE80; border-radius: 18px; padding: 0.85rem 0.9rem 0.8rem; display: grid; gap: 0.65rem; color: var(--ink); box-shadow: 0 30px 60px -24px rgba(1, 4, 14, 0.95), 0 0 0 6px rgba(6, 13, 31, 0.55), 0 0 28px -8px rgba(74, 222, 128, 0.45); }
+  .of-top { display: flex; gap: 0.6rem; align-items: center; }
+  .of-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 10px #4ADE80; flex: none; }
+  .of-status { display: block; color: #4ADE80; font: 800 0.95rem/1.1 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; }
+  .of-sub { display: block; font-size: 0.8rem; color: var(--muted); }
+  .of-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+  .of-tiles div { border: 1px solid rgba(74, 222, 128, 0.35); background: rgba(74, 222, 128, 0.07); border-radius: 10px; padding: 0.5rem 0.2rem; text-align: center; display: grid; gap: 0.15rem; }
+  .of-tiles strong { color: #4ADE80; font: 800 1.05rem/1 var(--f-display); }
+  .of-tiles small { color: var(--muted); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .of-base { display: flex; gap: 0.7rem; align-items: flex-end; font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+  .of-lucro { margin-left: auto; display: grid; text-align: right; color: #4ADE80; font: 800 1.15rem/1 var(--f-display); }
+  .of-lucro small { color: var(--muted); font: 700 0.6rem/1.2 var(--f-body); letter-spacing: 0.1em; text-transform: uppercase; }
+  .of-bar { height: 5px; border-radius: 99px; background: rgba(74, 222, 128, 0.18); overflow: hidden; }
+  .of-bar i { display: block; width: 86%; height: 100%; background: #4ADE80; border-radius: inherit; }
 
   @media (max-width: 900px) {
     .hero { min-height: 0; }
@@ -582,7 +596,12 @@
       <div class="rings"></div>
       <div class="sweep"></div>
       <div class="phone"><img src="assets/screens/01-painel.jpg" alt="" width="720" height="1600"></div>
-      <img class="float-card" src="assets/screens/card-oferta.jpg" alt="" width="664" height="361">
+      <div class="float-card oferta">
+        <div class="of-top"><span class="of-dot"></span><div><b class="of-status">Boa corrida</b><span class="of-sub">Dentro da sua meta</span></div></div>
+        <div class="of-tiles"><div><strong>R$ 3,75</strong><small>R$/km</small></div><div><strong>R$ 0,94</strong><small>R$/min</small></div><div><strong>R$ 56</strong><small>R$/hora</small></div></div>
+        <div class="of-base"><span>32 min</span><span>8,0 km</span><span>R$ 30,00</span><span class="of-lucro"><small>Lucro</small>R$ 25,80</span></div>
+        <div class="of-bar"><i></i></div>
+      </div>
       <div class="float-tag"><small>Lucro real</small><strong>R$ 25,80</strong></div>
     </div>
   </div>
