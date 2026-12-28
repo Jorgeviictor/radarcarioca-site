@@ -537,6 +537,51 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .reveal { opacity: 1; transform: none; }
   }
+
+  .calc-sec { background: linear-gradient(180deg, transparent, rgba(12, 24, 51, 0.55) 30%, rgba(12, 24, 51, 0.55) 70%, transparent); }
+  .calc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1rem; margin-top: 1.8rem; }
+  .campo { min-width: 0; display: grid; gap: 0.4rem; font-weight: 700; font-size: 0.9rem; }
+  .campo em { font-style: normal; font-weight: 400; color: var(--dim); }
+  .campo-in { min-width: 0; display: flex; align-items: center; gap: 0.45rem; min-height: 52px; padding: 0 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(12, 24, 51, 0.7); transition: border-color 0.2s var(--ease); }
+  .campo-in:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18); }
+  .campo-in i { font-style: normal; color: var(--dim); font-weight: 700; font-size: 0.85rem; }
+  .campo-in input { flex: 1; min-width: 0; width: 100%; background: none; border: 0; outline: 0; color: var(--ink); font: 800 1.2rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+  .calc-res { display: grid; gap: 1rem; justify-items: stretch; max-width: 26rem; width: 100%; justify-self: center; }
+  .calc-card { --c: #4ADE80; --bg: #0A1A10; background: var(--bg); border-color: var(--c); box-shadow: 0 30px 60px -24px rgba(1, 4, 14, 0.95), 0 0 0 6px rgba(6, 13, 31, 0.55), 0 0 32px -8px var(--c); padding: 1.1rem 1.1rem 1rem; gap: 0.85rem; transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease); }
+  .calc-card[data-st="caution"] { --c: #FACC15; --bg: #1A170A; }
+  .calc-card[data-st="danger"] { --c: #F87171; --bg: #1F0D0D; }
+  .calc-card .of-dot { background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .calc-card .of-status, .calc-card .of-tiles strong, .calc-card .of-lucro { color: var(--c); }
+  .calc-card .of-status { font-size: 1.1rem; }
+  .calc-card .of-tiles strong { font-size: 1.3rem; }
+  .calc-card .of-tiles div { border-color: color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 7%, transparent); padding: 0.7rem 0.2rem; }
+  .calc-card .of-base { font-size: 0.85rem; }
+  .calc-card .of-lucro { font-size: 1.4rem; }
+  .calc-card .of-bar { background: color-mix(in srgb, var(--c) 18%, transparent); height: 6px; }
+  .calc-card .of-bar i { background: var(--c); transition: width 0.35s var(--ease); }
+  .calc-gasto { color: var(--muted); font-size: 0.92rem; text-align: center; }
+  .calc-cta { justify-content: center; min-height: 54px; }
+  .calc-res .nota { margin-top: 0; text-align: center; }
+  @media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } .calc-res { justify-self: stretch; max-width: none; } }
+  @media (max-width: 420px) { .calc-campos { gap: 0.75rem; } .campo-in { padding: 0 0.7rem; } .campo-in input { font-size: 1.05rem; } }
+
+  .como { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .como .steps { grid-template-columns: 1fr; gap: 2rem; }
+  .como .steps::before { top: 0; bottom: 0; left: 2.15rem; right: auto; width: 1px; height: auto; background: linear-gradient(180deg, var(--gold), rgba(212, 175, 55, 0.05)); }
+  .como .step { grid-template-columns: 4.3rem 1fr; column-gap: 1.3rem; }
+  .como .step-n { grid-row: span 2; }
+  .video-box { justify-self: center; width: min(100%, 320px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: #0A1530; box-shadow: 0 40px 80px -40px rgba(212, 175, 55, 0.35), 0 30px 60px -30px rgba(1, 4, 14, 0.9); }
+  .video-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 860px) { .como { grid-template-columns: minmax(0, 1fr); } .video-box { width: min(78vw, 300px); } }
+
+  .vermais { margin-top: 0.4rem; }
+  .vermais summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--gold-l); font-weight: 700; font-size: 0.95rem; }
+  .vermais summary::-webkit-details-marker { display: none; }
+  .vermais summary::after { content: "+"; font-size: 1.2rem; line-height: 1; transition: transform 0.2s var(--ease); }
+  .vermais[open] summary::after { transform: rotate(45deg); }
+  .vermais summary:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; border-radius: 6px; }
+  .lista .vermais p { margin-top: 0.2rem; }
 </style>
 </head>
 <body>
@@ -548,6 +593,7 @@
       <b>RADAR<span>·</span>CARIOCA</b>
     </a>
     <nav class="nav" aria-label="Seções">
+      <a href="#calculadora">Calculadora</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#recursos">Recursos</a>
       <a href="#telas">O app</a>
@@ -579,10 +625,10 @@
     <div>
       <span class="eyebrow">Para motoristas de app no Rio</span>
       <h1>Área de risco? <span class="ed">Saiba antes</span> de aceitar.</h1>
-      <p class="hero-sub">Quando a oferta aparece, o Radar Carioca mostra quanto sobra depois do combustível e avisa se o destino fica numa área de risco do mapa. Você decide em segundos, com informação.</p>
+      <p class="hero-sub">Veja quanto sobra depois do combustível e se o destino pede atenção, antes de aceitar.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar na Google Play</a>
-        <a class="btn btn-line" href="#como-funciona">Ver como funciona</a>
+        <a class="btn btn-line" href="#calculadora">Fazer a conta</a>
       </div>
       <ul class="hero-meta">
         <li>7 dias grátis</li>
@@ -611,6 +657,35 @@
   <div class="faixa-trilho"><ul><li>Lucro real em segundos</li><li>Aviso de área de risco</li><li>Financeiro automático</li><li>Custo do carro por km</li><li>Postos com GNV</li><li>Card com cor na hora</li><li>Recibo de corrida particular</li></ul><ul aria-hidden="true"><li>Lucro real em segundos</li><li>Aviso de área de risco</li><li>Financeiro automático</li><li>Custo do carro por km</li><li>Postos com GNV</li><li>Card com cor na hora</li><li>Recibo de corrida particular</li></ul></div>
 </div>
 
+<section class="calc-sec" id="calculadora">
+  <div class="wrap calc">
+    <div class="calc-form reveal">
+      <span class="eyebrow">Faça a conta</span>
+      <h2>Quanto sobra <span class="ed">da sua corrida?</span></h2>
+      <p class="lede">Coloque uma corrida que você fez. O resultado aparece igual ao card do app.</p>
+      <form class="calc-campos" data-calc onsubmit="return false" novalidate>
+        <label class="campo"><span>Valor da corrida</span><span class="campo-in"><i>R$</i><input type="text" inputmode="decimal" name="valor" value="30,00" autocomplete="off" size="5"></span></label>
+        <label class="campo"><span>Distância</span><span class="campo-in"><input type="text" inputmode="decimal" name="km" value="8,0" autocomplete="off" size="5"><i>km</i></span></label>
+        <label class="campo"><span>Tempo <em>(opcional)</em></span><span class="campo-in"><input type="text" inputmode="numeric" name="min" value="32" autocomplete="off" size="5"><i>min</i></span></label>
+        <label class="campo"><span>Sua meta</span><span class="campo-in"><i>R$</i><input type="text" inputmode="decimal" name="meta" value="2,00" autocomplete="off" size="5"><i>/km</i></span></label>
+        <label class="campo"><span>Preço do combustível</span><span class="campo-in"><i>R$</i><input type="text" inputmode="decimal" name="preco" value="6,30" autocomplete="off" size="5"><i>/L</i></span></label>
+        <label class="campo"><span>Consumo do carro</span><span class="campo-in"><input type="text" inputmode="decimal" name="consumo" value="12" autocomplete="off" size="5"><i>km/L</i></span></label>
+      </form>
+    </div>
+    <div class="calc-res reveal" style="--i:1">
+      <div class="oferta calc-card" data-calc-card data-st="safe" aria-live="polite">
+        <div class="of-top"><span class="of-dot"></span><div><b class="of-status" data-c="status">Boa corrida</b><span class="of-sub" data-c="sub">Dentro da sua meta</span></div></div>
+        <div class="of-tiles"><div><strong data-c="km">R$ 3,75</strong><small>R$/km</small></div><div><strong data-c="min">R$ 0,94</strong><small>R$/min</small></div><div><strong data-c="hora">R$ 56</strong><small>R$/hora</small></div></div>
+        <div class="of-base"><span data-c="tempo">32 min</span><span data-c="dist">8,0 km</span><span data-c="valor">R$ 30,00</span><span class="of-lucro"><small>Lucro</small><span data-c="lucro">R$ 25,80</span></span></div>
+        <div class="of-bar"><i data-c="bar"></i></div>
+      </div>
+      <p class="calc-gasto" data-c="gasto">Combustível da corrida: R$ 4,20</p>
+      <a class="btn btn-gold calc-cta" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar e testar 7 dias grátis</a>
+      <p class="nota">Conta de exemplo feita no site. No app, ela é feita sozinha a cada oferta, com os dados do seu carro.</p>
+    </div>
+  </div>
+</section>
+
 <section class="frase">
   <div class="wrap">
     <p data-frase>Na tela aparece o valor da corrida. O Radar mostra *o que sobra,* se o destino *pede atenção* e quanto o seu dia *já rendeu.*</p>
@@ -622,23 +697,29 @@
     <div class="head reveal">
       <span class="eyebrow">Como funciona</span>
       <h2>Três passos, <span class="ed">no tempo da oferta</span></h2>
-      <p class="lede">Tudo acontece na tela do seu celular, no momento em que a oferta chega, antes de você tocar em aceitar.</p>
     </div>
-    <div class="steps">
-      <div class="step reveal" style="--i:0">
-        <span class="step-n">1</span>
-        <h3>Lê a oferta</h3>
-        <p>Assim que a oferta aparece no app de corrida, o Radar enxerga valor, distância e destino. Você não digita nada.</p>
+    <div class="como">
+      <div class="video-box reveal">
+        <video controls muted playsinline preload="none" poster="assets/radar-video-capa.jpg" aria-label="Vídeo de 22 segundos mostrando o card do Radar Carioca na tela">
+          <source src="assets/radar-video.mp4" type="video/mp4">
+        </video>
       </div>
-      <div class="step reveal" style="--i:1">
-        <span class="step-n">2</span>
-        <h3>Calcula o lucro real</h3>
-        <p>Desconta o combustível pelo consumo do seu carro e o preço do litro, e mostra o lucro, o R$ por km e o R$ por minuto.</p>
-      </div>
-      <div class="step reveal" style="--i:2">
-        <span class="step-n">3</span>
-        <h3>Avisa sobre a área</h3>
-        <p>Cruza o destino com as áreas de risco monitoradas e avisa na hora, direto na tela, se pedir atenção redobrada.</p>
+      <div class="steps">
+        <div class="step reveal" style="--i:0">
+          <span class="step-n">1</span>
+          <h3>Lê a oferta</h3>
+          <p>Valor, distância e destino. Você não digita nada.</p>
+        </div>
+        <div class="step reveal" style="--i:1">
+          <span class="step-n">2</span>
+          <h3>Calcula o lucro real</h3>
+          <p>Desconta o combustível do seu carro.</p>
+        </div>
+        <div class="step reveal" style="--i:2">
+          <span class="step-n">3</span>
+          <h3>Avisa sobre a área</h3>
+          <p>Mostra na tela se o destino pede atenção.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -649,7 +730,7 @@
     <div class="head reveal">
       <span class="eyebrow">Recursos</span>
       <h2>O que importa, <span class="ed">antes de aceitar</span></h2>
-      <p class="lede">O valor na tela não é o que sobra, e você tem poucos segundos para decidir. O Radar faz a conta e mostra o essencial.</p>
+      <p class="lede">O valor na tela não é o que sobra. O Radar faz a conta por você.</p>
     </div>
 
     <div class="bento">
@@ -701,53 +782,13 @@
         <div class="t-text">
           <span class="tile-k">Financeiro</span>
           <h3>Seus ganhos <span class="ed">somados sozinhos</span></h3>
-          <p>Cada corrida feita entra no seu dia, e a soma é conferida com o total que o próprio app de corrida mostra. Sem planilha, sem caderninho.</p>
+          <p>Cada corrida entra no seu dia, conferida com o total do app de corrida.</p>
         </div>
         <div class="fin-num">
           <div class="big-num verde">R$ 156,50</div>
           <div class="big-leg">Ganho do dia (exemplo)</div>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="card-sec" id="o-card" data-cruza>
-  <div class="wrap">
-    <div class="sim" data-sim>
-      <div>
-        <div class="head reveal">
-          <span class="eyebrow">O card na tela</span>
-          <h2>Cada oferta chega com o <span class="ed">veredito na hora</span></h2>
-          <p class="lede">Você define sua meta de R$ por km. Quando a oferta aparece, o card mostra o resultado com uma cor, sem precisar abrir o app.</p>
-        </div>
-        <div class="sim-box reveal" style="--i:1">
-          <div class="sim-meta">
-            <label for="sim-meta">Sua meta</label>
-            <output for="sim-meta" data-sim-meta-out>R$ 3,00/km</output>
-          </div>
-          <input type="range" id="sim-meta" min="1.5" max="5" step="0.1" value="3" data-sim-meta>
-          <div class="sim-scale" aria-hidden="true"><span>R$ 1,50</span><span>R$ 5,00</span></div>
-          <p class="sim-label" id="sim-offers-label">Oferta que chegou</p>
-          <div class="sim-offers" role="radiogroup" aria-labelledby="sim-offers-label">
-            <label class="sim-offer"><input type="radio" name="sim-offer" value="4.8" checked><span>R$ 4,80/km</span></label>
-            <label class="sim-offer"><input type="radio" name="sim-offer" value="2.9"><span>R$ 2,90/km</span></label>
-            <label class="sim-offer"><input type="radio" name="sim-offer" value="1.4"><span>R$ 1,40/km</span></label>
-          </div>
-        </div>
-      </div>
-      <div class="reveal" style="--i:2">
-        <div class="vcard" data-st="safe" data-sim-card aria-live="polite">
-          <div class="vcard-top">
-            <span class="vbadge" data-sim-badge>Boa corrida</span>
-            <span class="vvalue" data-sim-value>R$ 4,80/km</span>
-          </div>
-          <div class="vmeter" aria-hidden="true"><span data-sim-meter></span></div>
-          <p class="vverdict" data-sim-verdict>Dentro da sua meta de R$/km. Pode aceitar.</p>
-          <p class="vhint">Mexa na meta ou troque a oferta para ver o card mudar.</p>
-        </div>
-        <p class="nota">Exemplo ilustrativo. As metas de R$/km são configuradas por você dentro do app.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -810,13 +851,13 @@
     <div class="head reveal">
       <span class="eyebrow">Seus ganhos</span>
       <h2>O dia somado <span class="ed">sozinho</span></h2>
-      <p class="lede">Chega de anotar corrida no caderno. Com o radar ligado, o Radar Carioca monta o seu financeiro enquanto você trabalha.</p>
+      <p class="lede">Com o radar ligado, o seu financeiro se monta enquanto você trabalha.</p>
     </div>
     <ol class="lista">
-      <li class="reveal"><span class="n">1</span><strong>A corrida feita entra sozinha</strong><p>Quando você chega ao destino de uma oferta lida, a corrida é contada no seu dia, mesmo que outras ofertas tenham chegado logo depois.</p></li>
-      <li class="reveal" style="--i:1"><span class="n">2</span><strong>Conferida com o total do app de corrida</strong><p>O Radar lê o total de ganhos do dia e da semana que o app de corrida mostra e acerta a soma por ele. Se faltou uma corrida, ela entra; se sobrou gorjeta, entra o valor.</p></li>
-      <li class="reveal" style="--i:2"><span class="n">3</span><strong>Ganho, lucro e km de verdade</strong><p>Ganho de hoje, lucro depois do combustível, km rodados com e sem passageiro, ganho por hora e por km, metas e relatórios da semana e do mês.</p></li>
-      <li class="reveal" style="--i:3"><span class="n">4</span><strong>Você tem a última palavra</strong><p>Toda corrida tem um botão para corrigir o valor ou remover. Aceitar ou recusar é sempre decisão sua: o Radar nunca toca na tela por você.</p></li>
+      <li class="reveal"><span class="n">1</span><div><strong>A corrida feita entra sozinha</strong><details class="vermais"><summary>Ver mais</summary><p>Quando você chega ao destino de uma oferta lida, a corrida é contada no seu dia, mesmo que outras ofertas tenham chegado logo depois.</p></details></div></li>
+      <li class="reveal" style="--i:1"><span class="n">2</span><div><strong>Conferida com o total do app de corrida</strong><details class="vermais"><summary>Ver mais</summary><p>O Radar lê o total de ganhos do dia e da semana que o app de corrida mostra e acerta a soma por ele. Se faltou uma corrida, ela entra; se sobrou gorjeta, entra o valor.</p></details></div></li>
+      <li class="reveal" style="--i:2"><span class="n">3</span><div><strong>Ganho, lucro e km de verdade</strong><details class="vermais"><summary>Ver mais</summary><p>Ganho de hoje, lucro depois do combustível, km rodados com e sem passageiro, ganho por hora e por km, metas e relatórios da semana e do mês.</p></details></div></li>
+      <li class="reveal" style="--i:3"><span class="n">4</span><div><strong>Você tem a última palavra</strong><details class="vermais"><summary>Ver mais</summary><p>Toda corrida tem um botão para corrigir o valor ou remover. Aceitar ou recusar é sempre decisão sua: o Radar nunca toca na tela por você.</p></details></div></li>
     </ol>
   </div>
 </section>
@@ -834,12 +875,14 @@
           <h2>Seus dados, <span class="ed">sob seu controle</span></h2>
           <p class="lede">O Radar Carioca só lê a tela dos apps de corrida, só com o radar ligado e só o que precisa: os dados da oferta e o total dos seus ganhos.</p>
         </div>
+        <details class="vermais"><summary>Como seus dados são tratados</summary>
         <ul class="checks">
           <li>Lê valor, distância, tempo e endereços da oferta, e as suas telas de ganhos, para calcular o lucro, checar a área e somar o seu dia.</li>
           <li>As capturas de tela são lidas no próprio celular e descartadas na hora: nenhuma imagem é guardada ou enviada.</li>
           <li>Nenhum dado pessoal de passageiro é armazenado. Senhas, mensagens e dados bancários nunca são lidos.</li>
           <li>Você liga e desliga o radar quando quiser. Detalhes na <a href="https://radarcarioca.web.app/privacy-policy/" target="_blank" rel="noopener">Política de Privacidade</a>.</li>
         </ul>
+        </details>
       </div>
     </div>
   </div>
@@ -976,41 +1019,38 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  var sim = document.querySelector("[data-sim]");
-  if (sim) {
-    var meta = sim.querySelector("[data-sim-meta]");
-    var out = sim.querySelector("[data-sim-meta-out]");
-    var card = sim.querySelector("[data-sim-card]");
-    var badge = sim.querySelector("[data-sim-badge]");
-    var value = sim.querySelector("[data-sim-value]");
-    var verdict = sim.querySelector("[data-sim-verdict]");
-    var meter = sim.querySelector("[data-sim-meter]");
-    var V = {
-      safe: ["Boa corrida", "Dentro da sua meta de R$/km. Pode aceitar."],
-      caution: ["Atenção", "No limite do que compensa. Veja a distância até o embarque antes de confirmar."],
-      danger: ["Evitar", "Abaixo da sua meta. Dificilmente cobre o combustível e o seu tempo."]
-    };
-    var fmt = function (v) { return "R$ " + v.toFixed(2).replace(".", ",") + "/km"; };
-    var state = "safe";
-    var update = function () {
-      var goal = parseFloat(meta.value);
-      var offer = parseFloat(sim.querySelector('input[name="sim-offer"]:checked').value);
-      out.textContent = fmt(goal);
-      value.textContent = fmt(offer);
-      var ratio = offer / goal;
-      meter.style.setProperty("--p", Math.max(0.06, Math.min(1, ratio)).toFixed(3));
+  var calc = document.querySelector("[data-calc]");
+  var ccard = document.querySelector("[data-calc-card]");
+  if (calc && ccard) {
+    var C = function (k) { return ccard.parentNode.querySelector('[data-c="' + k + '"]'); };
+    var num = function (n) { var v = parseFloat(String(calc.elements[n].value).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; };
+    var brl = function (v, d) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+    var ST = { safe: ["Boa corrida", "Dentro da sua meta"], caution: ["Atenção", "No limite da sua meta"], danger: ["Evitar", "Abaixo da sua meta"] };
+    var calcular = function () {
+      var valor = num("valor"), km = num("km"), min = num("min"), meta = num("meta"), preco = num("preco"), consumo = num("consumo");
+      if (!valor || !km) {
+        C("status").textContent = "Preencha valor e km"; C("sub").textContent = "Os dois campos são obrigatórios";
+        ccard.setAttribute("data-st", "caution"); return;
+      }
+      var gasto = consumo ? km / consumo * preco : 0;
+      var lucro = valor - gasto;
+      var porKm = valor / km;
+      var ratio = meta ? porKm / meta : 1;
       var st = ratio >= 1 ? "safe" : ratio >= 0.8 ? "caution" : "danger";
-      if (st === state) return;
-      state = st;
-      card.setAttribute("data-st", st);
-      badge.textContent = V[st][0];
-      if (rm) { verdict.textContent = V[st][1]; return; }
-      card.classList.add("swap");
-      setTimeout(function () { verdict.textContent = V[state][1]; card.classList.remove("swap"); }, 150);
+      ccard.setAttribute("data-st", st);
+      C("status").textContent = ST[st][0]; C("sub").textContent = ST[st][1];
+      C("km").textContent = brl(porKm, 2);
+      C("min").textContent = min ? brl(valor / min, 2) : "—";
+      C("hora").textContent = min ? brl(Math.round(valor / min * 60), 0) : "—";
+      C("tempo").textContent = min ? Math.round(min) + " min" : "— min";
+      C("dist").textContent = km.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " km";
+      C("valor").textContent = brl(valor, 2);
+      C("lucro").textContent = brl(lucro, 2);
+      C("bar").style.width = Math.max(4, Math.min(100, lucro / valor * 100)).toFixed(1) + "%";
+      C("gasto").textContent = consumo && preco ? "Combustível da corrida: " + brl(gasto, 2) : "Sem combustível informado: lucro igual ao valor";
     };
-    meta.addEventListener("input", update);
-    sim.querySelectorAll('input[name="sim-offer"]').forEach(function (r) { r.addEventListener("change", update); });
-    update();
+    calc.addEventListener("input", calcular);
+    calcular();
   }
 
   var track = document.querySelector("[data-track]");
