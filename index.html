@@ -253,7 +253,7 @@
   .conta-cap { font-size: 0.8rem; color: var(--dim); }
 
   .mapa { margin: 0.6rem calc(-1 * clamp(1.5rem, 1.2rem + 1.2vw, 2.3rem)) 0; flex: 1; min-height: 260px; position: relative; }
-  .mapa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
+  .mapa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
   .risco-legenda { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
   .risco-legenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
   .risco-legenda i { width: 10px; height: 10px; border-radius: 50%; }
@@ -668,7 +668,7 @@
     <div class="stage" aria-hidden="true">
       <div class="rings"></div>
       <div class="sweep"></div>
-      <div class="phone"><img src="assets/screens/01-painel.jpg" alt="" width="720" height="1600"></div>
+      <div class="phone"><img src="assets/screens/01-painel.jpg?v=2812" alt="" width="720" height="1600"></div>
       <div class="float-card oferta">
         <div class="of-top"><span class="of-dot"></span><div><b class="of-status">Boa corrida</b><span class="of-sub">Dentro da sua meta</span></div></div>
         <div class="of-tiles"><div><strong>R$ 3,75</strong><small>R$/km</small></div><div><strong>R$ 0,94</strong><small>R$/min</small></div><div><strong>R$ 56</strong><small>R$/hora</small></div></div>
@@ -790,7 +790,7 @@
           <span><i style="background:var(--caution)"></i>Atenção</span>
           <span><i style="background:var(--danger)"></i>Evitar</span>
         </div>
-        <div class="mapa"><img src="assets/screens/02-mapa-risco.jpg" alt="Mapa do Rio de Janeiro no app com áreas de risco e zonas de atenção" width="720" height="1600" loading="lazy"></div>
+        <div class="mapa"><img src="assets/screens/02-mapa-risco.jpg?v=2812" alt="Mapa do Rio de Janeiro no app com as áreas mapeadas sombreadas" width="720" height="1600" loading="lazy"></div>
       </article>
 
       <article class="tile t-km reveal" style="--i:2">
@@ -833,12 +833,14 @@
     </div>
   </div>
   <div class="shots" data-track>
-    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Painel do dia"><img src="assets/screens/01-painel.jpg" alt="Painel do Radar Carioca com meta de R$ por km, combustível e atalhos rápidos" width="720" height="1600" loading="lazy"></button><figcaption>Painel do dia</figcaption></figure>
-    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Mapa de áreas de risco"><img src="assets/screens/02-mapa-risco.jpg" alt="Mapa do Rio de Janeiro com áreas de risco e zonas de atenção destacadas" width="720" height="1600" loading="lazy"></button><figcaption>Mapa de áreas de risco</figcaption></figure>
-    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Histórico com lucro real"><img src="assets/screens/03-historico.jpg" alt="Histórico de corridas com valor bruto, lucro real e R$ por km de cada corrida" width="720" height="1600" loading="lazy"></button><figcaption>Histórico com lucro real</figcaption></figure>
-    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Controle de combustível"><img src="assets/screens/04-combustivel.jpg" alt="Tela de controle de combustível com total gasto e registro de abastecimento" width="720" height="1600" loading="lazy"></button><figcaption>Controle de combustível</figcaption></figure>
-    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Corrida particular e recibo"><img src="assets/screens/05-corrida-particular.jpg" alt="Ficha de corrida particular com origem, destino, forma de cobrança e geração de recibo" width="720" height="1600" loading="lazy"></button><figcaption>Corrida particular + recibo</figcaption></figure>
-    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Locais próximos na rota"><img src="assets/screens/06-locais-proximos.jpg" alt="Lista de locais próximos: postos com GNV, sanitários e lava-rápidos" width="720" height="1600" loading="lazy"></button><figcaption>Locais próximos na rota</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Painel do dia"><img src="assets/screens/01-painel.jpg?v=2812" alt="Tela inicial do Radar Carioca com o ganho do dia, o botão para ligar o radar e os eventos de hoje" width="720" height="1600" loading="lazy"></button><figcaption>Painel do dia</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Mapa de áreas de risco"><img src="assets/screens/02-mapa-risco.jpg?v=2812" alt="Mapa do Rio de Janeiro com as áreas mapeadas sombreadas por cor" width="720" height="1600" loading="lazy"></button><figcaption>Mapa de áreas de risco</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Histórico com lucro real"><img src="assets/screens/03-historico.jpg?v=2812" alt="Histórico de corridas com valor bruto, lucro real e R$ por km de cada corrida" width="720" height="1600" loading="lazy"></button><figcaption>Histórico com lucro real</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Controle de combustível"><img src="assets/screens/04-combustivel.jpg?v=2812" alt="Tela de controle de combustível com total gasto e registro de abastecimento" width="720" height="1600" loading="lazy"></button><figcaption>Controle de combustível</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Corrida particular e recibo"><img src="assets/screens/05-corrida-particular.jpg?v=2812" alt="Ficha de corrida particular com origem, destino, forma de cobrança e geração de recibo" width="720" height="1600" loading="lazy"></button><figcaption>Corrida particular + recibo</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Locais próximos na rota"><img src="assets/screens/06-locais-proximos.jpg?v=2812" alt="Locais próximos: postos com GNV, sanitários e lava-rápidos perto de você, com atalho para o Google Maps" width="720" height="1600" loading="lazy"></button><figcaption>Locais próximos na rota</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Financeiro do mês"><img src="assets/screens/07-financeiro.jpg?v=2812" alt="Financeiro do mês: ganho e lucro por hora, por km e por corrida, e km rodados" width="720" height="1600" loading="lazy"></button><figcaption>Financeiro do mês</figcaption></figure>
+    <figure class="shot"><button type="button" data-shot aria-label="Ampliar: Todas as funções"><img src="assets/screens/08-menu.jpg?v=2812" alt="Menu com todas as funções do app: combustível, corrida particular, eventos, locais próximos e mais" width="720" height="1600" loading="lazy"></button><figcaption>Todas as funções</figcaption></figure>
   </div>
 
   <div class="wrap">
