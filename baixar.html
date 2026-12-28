@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Carioca: veja quanto sobra da corrida antes de aceitar</title>
+<meta name="description" content="App para motoristas de aplicativo no Rio: lucro real da corrida, aviso se o destino pede atenção e o dia somado sozinho. Teste 7 dias grátis.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tevox.co/radarcarioca-site/">
+<meta name="theme-color" content="#060D1F">
+<script>
+  /* Medição sem cookies (Umami). Fica desligada enquanto RC_UMAMI_ID estiver vazio. */
+  window.RC_UMAMI_ID = "";
+  (function () {
+    var fila = [];
+    window.rcTrack = function (nome, dados) {
+      try { if (window.umami && umami.track) umami.track(nome, dados); else fila.push([nome, dados]); } catch (e) {}
+    };
+    if (!window.RC_UMAMI_ID) return;
+    var s = document.createElement("script");
+    s.defer = true; s.src = "https://cloud.umami.is/script.js";
+    s.setAttribute("data-website-id", window.RC_UMAMI_ID);
+    s.onload = function () { fila.splice(0).forEach(function (f) { window.rcTrack(f[0], f[1]); }); };
+    document.head.appendChild(s);
+  })();
+</script>
+<link rel="icon" href="assets/radar-escudo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Instrument+Serif:ital@1&family=Karla:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #060D1F; --card: #0C1833; --line: rgba(212, 175, 55, 0.16);
+    --ink: #EEF2F8; --muted: #A5B0C6; --dim: #76829C;
+    --gold: #D4AF37; --gold-l: #F1D67A; --gold-ink: #1A1404; --safe: #4ADE80;
+    --f-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --f-body: "Karla", "Segoe UI", sans-serif;
+    --f-serif: "Instrument Serif", Georgia, serif;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; background: radial-gradient(120% 70% at 80% 0%, #12234a 0%, var(--bg) 60%);
+    color: var(--ink); font: 400 1.05rem/1.55 var(--f-body); -webkit-font-smoothing: antialiased;
+    padding-bottom: 6.5rem;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(100% - 2rem, 460px); margin-inline: auto; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; padding: 1rem 0 0.4rem; text-decoration: none; color: inherit; }
+  .brand img { width: 30px; border-radius: 8px; }
+  .brand b { font: 800 1.15rem/1 var(--f-display); letter-spacing: 0.06em; }
+  .brand b span { color: var(--gold); }
+  h1 { margin: 0.9rem 0 0.7rem; font: 800 clamp(2.3rem, 9vw, 3.1rem)/0.98 var(--f-display); text-wrap: balance; }
+  .ed { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--gold-l); font-size: 1.08em; }
+  .sub { color: var(--muted); }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%;
+    min-height: 58px; padding: 0.9rem 1.2rem; border-radius: 999px; text-decoration: none;
+    background: var(--gold); color: var(--gold-ink); font: 700 1.08rem/1.1 var(--f-body);
+    box-shadow: 0 14px 34px -14px rgba(212, 175, 55, 0.8); transition: transform 0.3s cubic-bezier(0.22, 1.2, 0.36, 1);
+  }
+  .btn small { display: block; font-weight: 600; font-size: 0.8rem; opacity: 0.8; }
+  .btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
+  .btn:active { transform: scale(0.97); }
+  .cta { margin-top: 1.3rem; }
+  .meta { display: flex; justify-content: center; gap: 1rem; margin: 0.7rem 0 0; padding: 0; list-style: none; color: var(--dim); font-size: 0.88rem; }
+  .meta li::before { content: "✓ "; color: var(--safe); }
+  .lista { display: grid; gap: 0.7rem; margin: 1.8rem 0 0; padding: 0; list-style: none; }
+  .lista li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.8rem; align-items: start; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(12, 24, 51, 0.7); }
+  .lista b { display: block; }
+  .lista span { color: var(--muted); font-size: 0.95rem; }
+  .ico { width: 2.2rem; height: 2.2rem; border-radius: 12px; display: grid; place-items: center; background: rgba(212, 175, 55, 0.12); color: var(--gold-l); font: 800 1rem/1 var(--f-display); }
+  .video { margin: 1.8rem auto 0; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #0A1530; box-shadow: 0 30px 60px -30px rgba(1, 4, 14, 0.9); }
+  .video video { width: 100%; height: 100%; object-fit: cover; }
+  .nota { margin-top: 1.2rem; color: var(--dim); font-size: 0.85rem; text-align: center; }
+  .mais { display: block; margin: 1.4rem auto 0; text-align: center; color: var(--gold-l); font-weight: 700; min-height: 44px; line-height: 44px; }
+  .fixo { position: fixed; left: 0; right: 0; bottom: 0; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom)); background: rgba(6, 13, 31, 0.92); border-top: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .fixo .btn { width: min(100%, 460px); margin-inline: auto; min-height: 52px; }
+  footer { margin-top: 2rem; color: var(--dim); font-size: 0.78rem; text-align: center; }
+  footer a { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="brand" href="./" aria-label="Radar Carioca, site completo">
+    <img src="assets/radar-escudo.jpg" alt="" width="300" height="350">
+    <b>RADAR<span>·</span>CARIOCA</b>
+  </a>
+
+  <h1>Quanto sobra <span class="ed">da corrida?</span> Veja antes de aceitar.</h1>
+  <p class="sub">O Radar Carioca mostra o lucro real depois do combustível e avisa se o destino pede atenção, por cima da oferta, na hora.</p>
+
+  <div class="cta">
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Danuncio%26utm_medium%3Dpagina" data-local="lp-topo" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+      <span>Baixar na Google Play<small>Teste 7 dias grátis</small></span>
+    </a>
+    <ul class="meta"><li>7 dias grátis</li><li>Android</li><li>Feito no Rio</li></ul>
+  </div>
+
+  <ul class="lista">
+    <li><span class="ico">R$</span><div><b>Lucro real em segundos</b><span>R$ por km, por minuto e por hora, já tirando o combustível do seu carro.</span></div></li>
+    <li><span class="ico">!</span><div><b>Aviso do destino</b><span>O card fica verde, amarelo ou vermelho conforme a área do destino.</span></div></li>
+    <li><span class="ico">∑</span><div><b>O dia somado sozinho</b><span>Seus ganhos do turno somados, sem abrir histórico e sem planilha.</span></div></li>
+  </ul>
+
+  <div class="video">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/radar-video-capa.jpg" aria-label="Vídeo curto mostrando o card do Radar Carioca por cima da oferta">
+      <source src="assets/radar-video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <p class="nota">O aviso ajuda a decidir. A decisão é sempre sua.</p>
+  <a class="mais" href="./">Ver o site completo</a>
+
+  <footer>
+    <p>© 2026 Radar Carioca, um produto TEVOX.</p>
+    <p><a href="https://radarcarioca.web.app/privacy-policy/" target="_blank" rel="noopener">Privacidade</a> · <a href="https://radarcarioca.web.app/termos/" target="_blank" rel="noopener">Termos</a></p>
+  </footer>
+</main>
+
+<div class="fixo">
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Danuncio%26utm_medium%3Dpagina" data-local="lp-fixo" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
+    <span>Baixar grátis na Google Play</span>
+  </a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var qs = new URLSearchParams(location.search);
+  var limpa = function (x) { return String(x || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); };
+  var origem = {
+    utm_source: limpa(qs.get("utm_source")) || "anuncio",
+    utm_medium: limpa(qs.get("utm_medium")) || "pagina",
+    utm_campaign: limpa(qs.get("utm_campaign"))
+  };
+  document.querySelectorAll('a[href*="play.google.com/store/apps/details"][data-local]').forEach(function (a) {
+    var ref = "utm_source=" + origem.utm_source + "&utm_medium=" + origem.utm_medium +
+      (origem.utm_campaign ? "&utm_campaign=" + origem.utm_campaign : "") +
+      "&utm_content=" + a.getAttribute("data-local");
+    a.href = "https://play.google.com/store/apps/details?id=com.radarcarioca&referrer=" + encodeURIComponent(ref);
+    a.addEventListener("click", function () {
+      window.rcTrack("baixar", { local: a.getAttribute("data-local"), variante: "lp", origem: origem.utm_source });
+    });
+  });
+  var v = document.querySelector("video");
+  if (v && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.setAttribute("controls", ""); }
+})();
+</script>
+</body>
+</html>

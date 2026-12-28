@@ -6,6 +6,22 @@
 <title>Radar Carioca: aviso de área de risco e lucro real da corrida</title>
 <meta name="description" content="Radar Carioca: app para motoristas de aplicativo no Rio de Janeiro verem o lucro real da corrida e o risco do destino antes de aceitar, com a soma dos ganhos do dia feita sozinha. 7 dias grátis.">
 <meta name="theme-color" content="#060D1F">
+<script>
+  /* Medição sem cookies (Umami). Fica desligada enquanto RC_UMAMI_ID estiver vazio. */
+  window.RC_UMAMI_ID = "";
+  (function () {
+    var fila = [];
+    window.rcTrack = function (nome, dados) {
+      try { if (window.umami && umami.track) umami.track(nome, dados); else fila.push([nome, dados]); } catch (e) {}
+    };
+    if (!window.RC_UMAMI_ID) return;
+    var s = document.createElement("script");
+    s.defer = true; s.src = "https://cloud.umami.is/script.js";
+    s.setAttribute("data-website-id", window.RC_UMAMI_ID);
+    s.onload = function () { fila.splice(0).forEach(function (f) { window.rcTrack(f[0], f[1]); }); };
+    document.head.appendChild(s);
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060D1F'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23D4AF37' stroke-width='1.4' opacity='0.5'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23D4AF37' stroke-width='1.4' opacity='0.7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23D4AF37'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -600,7 +616,7 @@
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener">Baixar o app</a>
+    <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="topo" target="_blank" rel="noopener">Baixar o app</a>
   </div>
 </header>
 
@@ -624,10 +640,21 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">Para motoristas de app no Rio</span>
-      <h1>Área de risco? <span class="ed">Saiba antes</span> de aceitar.</h1>
-      <p class="hero-sub">Veja quanto sobra depois do combustível e se o destino pede atenção, antes de aceitar.</p>
+      <h1 data-manchete>Área de risco? <span class="ed">Saiba antes</span> de aceitar.</h1>
+      <p class="hero-sub" data-manchete-sub>Veja quanto sobra depois do combustível e se o destino pede atenção, antes de aceitar.</p>
+      <script>
+        (function () {
+          var v = Math.random() < 0.5 ? "a" : "b";
+          window.RC_VARIANTE = v;
+          if (v === "b") {
+            var h = document.querySelector("[data-manchete]"), p = document.querySelector("[data-manchete-sub]");
+            if (h) h.innerHTML = 'Quanto sobra <span class="ed">da corrida?</span> Veja antes de aceitar.';
+            if (p) p.textContent = "O lucro real depois do combustível e o aviso se o destino pede atenção, na hora da oferta.";
+          }
+        })();
+      </script>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar na Google Play</a>
+        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar na Google Play</a>
         <a class="btn btn-line" href="#calculadora">Fazer a conta</a>
       </div>
       <ul class="hero-meta">
@@ -680,7 +707,7 @@
         <div class="of-bar"><i data-c="bar"></i></div>
       </div>
       <p class="calc-gasto" data-c="gasto">Combustível da corrida: R$ 4,20</p>
-      <a class="btn btn-gold calc-cta" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar e testar 7 dias grátis</a>
+      <a class="btn btn-gold calc-cta" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="calculadora" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar e testar 7 dias grátis</a>
       <p class="nota">Conta de exemplo feita no site. No app, ela é feita sozinha a cada oferta, com os dados do seu carro.</p>
     </div>
   </div>
@@ -901,7 +928,7 @@
         <span class="plano-nome">Mensal</span>
         <span class="preco">R$ 9,90</span>
         <span class="plano-det">No primeiro mês. Depois, R$ 14,99 por mês.</span>
-        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener">Começar o teste grátis</a>
+        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="planos" target="_blank" rel="noopener">Começar o teste grátis</a>
       </div>
       <div class="plano reveal" style="--i:1">
         <span class="plano-nome">Trimestral</span>
@@ -971,7 +998,7 @@
         <span class="eyebrow">Disponível na Google Play</span>
         <h2>Ligue o radar antes da <span class="ed">próxima corrida</span></h2>
         <p class="lede">Teste 7 dias grátis: instale no seu Android, cadastre o seu carro e ligue o radar.</p>
-        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar na Google Play</a>
+        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="final" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Baixar na Google Play</a>
       </div>
       <img src="assets/radar-escudo.jpg" alt="" width="300" height="350" loading="lazy">
     </div>
@@ -980,12 +1007,12 @@
 
 </main>
 
-<a class="baixar-fixo" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener" aria-label="Baixar o Radar Carioca na Google Play" title="Baixar na Google Play">
+<a class="baixar-fixo" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="fixo" target="_blank" rel="noopener" aria-label="Baixar o Radar Carioca na Google Play" title="Baixar na Google Play">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>
   <span class="dica" aria-hidden="true">Baixar na Google Play</span>
 </a>
 
-<a class="baixar-pilula" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" target="_blank" rel="noopener" data-baixar-pilula>
+<a class="baixar-pilula" href="https://play.google.com/store/apps/details?id=com.radarcarioca&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbotao" data-local="pilula" target="_blank" rel="noopener" data-baixar-pilula>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M5 19h14" fill="none" stroke="#1A1404" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <span>Baixar o app<small>Teste 7 dias grátis</small></span>
 </a>
@@ -1092,6 +1119,27 @@
 
 
 
+
+  var qs = new URLSearchParams(location.search);
+  var limpa = function (x) { return String(x || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); };
+  var origem = {
+    utm_source: limpa(qs.get("utm_source")) || "site",
+    utm_medium: limpa(qs.get("utm_medium")) || "botao",
+    utm_campaign: limpa(qs.get("utm_campaign"))
+  };
+  var variante = window.RC_VARIANTE || "a";
+  document.querySelectorAll('a[href*="play.google.com/store/apps/details"][data-local]').forEach(function (a) {
+    var ref = "utm_source=" + origem.utm_source + "&utm_medium=" + origem.utm_medium +
+      (origem.utm_campaign ? "&utm_campaign=" + origem.utm_campaign : "") +
+      "&utm_content=" + a.getAttribute("data-local");
+    a.href = "https://play.google.com/store/apps/details?id=com.radarcarioca&referrer=" + encodeURIComponent(ref);
+    a.addEventListener("click", function () {
+      var dados = { local: a.getAttribute("data-local"), variante: variante, origem: origem.utm_source };
+      window.rcTrack("baixar", dados);
+      window.rcTrack("baixar-" + variante, dados);
+    });
+  });
+  window.rcTrack("manchete-" + variante, { origem: origem.utm_source });
 
   var pilula = document.querySelector("[data-baixar-pilula]");
   var heroAcoes = document.querySelector(".hero-actions");
