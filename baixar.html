@@ -137,11 +137,11 @@
   var origem = {
     utm_source: limpa(qs.get("utm_source")) || "anuncio",
     utm_medium: limpa(qs.get("utm_medium")) || "pagina",
-    utm_campaign: limpa(qs.get("utm_campaign"))
+    utm_campaign: limpa(qs.get("utm_campaign")) || "anuncio"
   };
   document.querySelectorAll('a[href*="play.google.com/store/apps/details"][data-local]').forEach(function (a) {
     var ref = "utm_source=" + origem.utm_source + "&utm_medium=" + origem.utm_medium +
-      (origem.utm_campaign ? "&utm_campaign=" + origem.utm_campaign : "") +
+      "&utm_campaign=" + origem.utm_campaign +
       "&utm_content=" + a.getAttribute("data-local");
     a.href = "https://play.google.com/store/apps/details?id=com.radarcarioca&referrer=" + encodeURIComponent(ref);
     a.addEventListener("click", function () {
